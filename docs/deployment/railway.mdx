@@ -1,0 +1,115 @@
+---
+title: "Deploy Open Wearables to Railway"
+sidebarTitle: "Railway"
+description: "Deploy Open Wearables to Railway in one click. FastAPI, PostgreSQL, Redis, and Celery pre-configured. No manual infrastructure setup needed."
+keywords: ["deploy open wearables", "open wearables railway", "open wearables self-hosted", "wearable platform deployment"]
+"og:title": "Deploy Open Wearables to Railway | One-Click Setup"
+"og:description": "One-click Railway deploy for Open Wearables. FastAPI, PostgreSQL, Redis, and Celery pre-configured. No infrastructure setup."
+"og:url": "https://docs.openwearables.io/deployment/railway"
+"og:type": "article"
+"twitter:title": "Deploy Open Wearables to Railway | One-Click Setup"
+"twitter:description": "One-click Railway deploy for Open Wearables. FastAPI, PostgreSQL, Redis, and Celery pre-configured. No infrastructure setup."
+"twitter:card": "summary_large_image"
+---
+
+<Warning>
+  **Railway security incident (October 2026):** Railway has disclosed that customer environment variables may have been accessed. If you run Open Wearables on Railway, rotate all secrets stored in your environment variables and review your logs for unusual activity. Railway builds are currently paused, so new deployments won't work until they're restored. See [Railway's disclosure](https://blog.railway.com/p/security-disclosure-wednesday-october-21st) for details and updates.
+</Warning>
+
+Railway provides the fastest way to get a production Open Wearables instance running. The template deploys all required services with sensible defaults - no manual infrastructure setup needed.
+
+<a href="https://railway.com/deploy/open-wearables-1" target="_blank">
+  <img noZoom src="/images/railway-button.svg" alt="Deploy on Railway" style={{ maxWidth: "183px" }} />
+</a>
+
+<iframe
+  width="100%"
+  height="400"
+  src="https://www.youtube.com/embed/Cn5IkLMi5Uo"
+  title="Railway deployment walkthrough"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowFullScreen
+/>
+
+<Tip>
+The template asks for `ADMIN_EMAIL` and `ADMIN_PASSWORD` on the **Backend** service, and the first startup creates the admin account from them (only while no developer account exists yet). Changing them later does not update that account, so change the password from the developer portal instead. Additional accounts are added by invitation from the developer portal.
+
+**Deployed before the template required these variables?** If your admin account still uses the public default password (`your-secure-password`), production refuses it at sign-in. On the Backend service set `ADMIN_EMAIL` to that account's email and `ADMIN_PASSWORD` to a new password, then redeploy: on startup the account's password is changed to the new value. Only the account whose email matches `ADMIN_EMAIL` is updated.
+</Tip>
+
+## What gets deployed
+
+The Railway template provisions seven services:
+
+| Service | Description |
+|---------|-------------|
+| **PostgreSQL** | Primary database for users, health data, and API keys |
+| **Backend** | FastAPI application server |
+| **Frontend** | Developer portal (SvelteKit) |
+| **Redis** | Broker for Celery task queue and caching |
+| **Celery Worker** | Processes background tasks (data syncs, webhooks) |
+| **Celery Beat** | Schedules recurring sync jobs |
+| **Flower** | Celery monitoring dashboard |
+
+All inter-service networking and environment variables are configured automatically by the template.
+
+The **Celery Worker** exits until the **Backend** has applied the database migrations, and whenever one of its workers stops. Keep its restart policy at **On Failure** or **Always**, and allow enough retries for a slow migration: each attempt waits up to two minutes.
+
+## Post-deploy setup
+
+<Steps>
+  <Step title="Configure provider OAuth credentials">
+    To enable wearable data syncing, add OAuth credentials for each provider you want to support on the **Backend** service.
+
+    <Tip>
+    You only need to configure providers you plan to use. See [Supported Providers](/providers/supported) for setup instructions for each one.
+    </Tip>
+  </Step>
+
+  <Step title="Set up a custom domain (optional)">
+    Railway assigns a default `*.up.railway.app` domain to each service. To use your own domain:
+
+    1. Open your **Frontend** service in Railway
+    2. Go to **Settings > Networking > Custom Domain**
+    3. Add your domain and configure the DNS records as shown
+
+    Repeat for the **Backend** service if you want a custom API domain. Then update the following environment variables:
+
+    | Variable | Service | Value |
+    |----------|---------|-------|
+    | `VITE_API_URL` | Frontend | Your backend URL (e.g. `https://api.yourdomain.com`) |
+    | `CORS_ORIGINS` | Backend | Your frontend URL (e.g. `https://yourdomain.com`) |
+  </Step>
+</Steps>
+
+## Environment variables reference
+
+The **Frontend** service needs only `VITE_API_URL`, the public URL of the backend. See [Frontend configuration](/deployment/docker#frontend-configuration) for the optional `API_URL`.
+
+Key variables you may want to customize on the **Backend** service:
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `SECRET_KEY` | JWT signing key | Auto-generated by template |
+| `CORS_ORIGINS` | Allowed CORS origins (comma-separated) | Frontend Railway URL |
+| `ACCESS_LOG_LEVEL` | Per-request access logging: `all`, `errors` (4xx/5xx only), or `off` | `errors` in production, `all` otherwise |
+| `LOG_FORMAT` | Log output: `legacy` (structured app logs as JSON, other logs as text), `json` (every line JSON) or `text` (readable). See [Logs](/deployment/docker#logs) | `legacy` |
+| `LOG_LEVEL` | Drop log lines below this level: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` | not set |
+| `OTEL_ENABLED` | Also send logs to an OTLP/HTTP collector set with `OTEL_EXPORTER_OTLP_ENDPOINT`. See [Exporting logs with OpenTelemetry](/dev-guides/log-export) | `false` |
+| `REDIS_SSL` | Enable TLS for Redis connections (`rediss://`). Required for managed Redis with transit encryption (e.g. AWS ElastiCache, Upstash with TLS). | `false` |
+
+<Note>
+Database and Redis connection strings are injected automatically by Railway — you do not need to set these manually. `REDIS_SSL` defaults to `false` and is only needed if you swap Railway's built-in Redis for an external managed instance with TLS enabled.
+</Note>
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Supported Providers" icon="plug" href="/providers/supported">
+    Configure OAuth credentials for each wearable provider.
+  </Card>
+  <Card title="API Reference" icon="terminal" href="/api-reference/introduction">
+    Explore available API endpoints.
+  </Card>
+</CardGroup>

@@ -1,0 +1,119 @@
+---
+title: "Open Wearables: Open Source Health Intelligence Platform"
+sidebarTitle: "Welcome"
+description: "Open-source health intelligence platform. Connect Garmin, Whoop, Apple Health, and more via one unified API. Self-hosted, MIT license, $0 per user."
+keywords: ["open source health intelligence platform", "wearable data platform", "health data integration", "open wearables"]
+"og:title": "Open Wearables: Open Source Health Intelligence Platform"
+"og:description": "Connect wearables via one API. Self-hosted, MIT license, $0 per user. Garmin, Whoop, Apple Health, Polar, and more."
+"og:url": "https://docs.openwearables.io"
+"og:type": "article"
+"twitter:title": "Open Wearables: Open Source Health Intelligence Platform"
+"twitter:description": "Connect wearables via one API. Self-hosted, MIT license, $0 per user. Garmin, Whoop, Apple Health, Polar, and more."
+"twitter:card": "summary_large_image"
+---
+
+<a href="https://www.producthunt.com/products/open-wearables?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-open-wearables-3" target="_blank" rel="noopener noreferrer"><img alt="Open Wearables - Open infrastructure for wearable-powered health products. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1132023&theme=neutral&t=1777458058462" /></a>
+
+## Welcome to Open Wearables
+
+Open-source platform that unifies wearable device data from multiple providers. Build health applications faster with a single API and normalized health data.
+
+<Card
+  title="Get started"
+  icon="rocket"
+  href="/quickstart"
+  horizontal
+>
+  Follow our quickstart guide to set up Open Wearables in minutes.
+</Card>
+
+## What It Does
+
+Open Wearables provides a unified API and developer portal to connect and sync data from multiple wearable devices and fitness platforms. Instead of implementing separate integrations for Garmin, Fitbit, Oura, Whoop, Strava, Apple Health, and more, you can use a single platform to access normalized health data.
+
+<Note>
+  **For Individuals**: This platform can also be used by individuals who want to interact with their own wearable data. Connect your devices and query your health data from AI assistants like Claude or Cursor through the [MCP server](/mcp-server) - all while keeping your data on your own infrastructure.
+</Note>
+
+## Key Features
+
+<Columns cols={2}>
+  <Card
+    title="Unified API"
+    icon="plug"
+    href="/api-reference/introduction"
+  >
+    Access health data through a consistent REST API regardless of the source device.
+  </Card>
+  <Card
+    title="Multiple Providers"
+    icon="cloud"
+    href="/providers/supported"
+  >
+    Connect cloud-based wearable platforms and on-device health data from mobile apps, with new providers added regularly.
+  </Card>
+  <Card
+    title="MCP Server"
+    icon="robot"
+    href="/mcp-server"
+  >
+    Query wearable health data in natural language from AI assistants like Claude Desktop and Cursor.
+  </Card>
+  <Card
+    title="Self-Hosted"
+    icon="server"
+    href="/deployment/docker"
+  >
+    Deploy on your own infrastructure with full data control.
+  </Card>
+</Columns>
+
+## Why Use Open Wearables
+
+**For Developers Building Health Apps:**
+- 🔌 Integrate multiple wearable providers through one API instead of maintaining separate implementations
+- 📊 Access normalized health data across different devices (heart rate, sleep, activity, steps, etc.)
+- 🏠 Self-hosted solution - deploy on your own infrastructure with full data control
+- 🚀 No third-party dependencies for core functionality - run it locally with `docker compose up`
+
+**The Problem It Solves:**
+
+Building a health app that supports multiple wearables typically requires:
+- ⏱️ Weeks of development per provider integration
+- 🔐 Managing different OAuth flows and APIs for each service
+- 📦 Handling various data formats and units
+- 🔧 Maintaining multiple SDKs and dealing with API changes
+
+Open Wearables handles this complexity so you can focus on building your product.
+
+## Use Cases
+
+- 👤 **Personal Use**: Individuals can self-host the platform to connect their own wearables, and query their health data from AI assistants through the MCP server - all with complete data privacy and control
+- 🏃 **Fitness Coaching Apps**: Connect user wearables to provide personalized training recommendations. Running coaches can create users and share connection links via WhatsApp
+- 🏥 **Healthcare Platforms**: Aggregate patient health data from various devices and build your own health alerts on top of outgoing webhooks
+- 💪 **Wellness Applications**: Track and analyze user activity across different wearables
+- 🔬 **Research Projects**: Collect standardized health data from multiple sources
+- 🧪 **Product Pilots**: Non-technical product owners can test platform functionality by sharing connection links with users without needing their own app
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get up and running with Open Wearables in minutes.
+  </Card>
+  <Card title="API Reference" icon="terminal" href="/api-reference/introduction">
+    Explore the unified API endpoints.
+  </Card>
+  <Card title="Flutter SDK" icon="mobile" href="/sdk/flutter">
+    Sync health data from Apple Health and Health Connect.
+  </Card>
+  <Card title="React Native SDK" icon="mobile" href="/sdk/react-native">
+    Sync health data from Apple Health and Health Connect.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com/the-momentum/open-wearables">
+    View the source code and contribute.
+  </Card>
+  <Card title="Discord" icon="discord" href="https://discord.gg/qrcfFnNE6H">
+    Join the community, ask questions, and get help.
+  </Card>
+</CardGroup>
